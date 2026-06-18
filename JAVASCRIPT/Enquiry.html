@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    
+    <title>Enquire About Our Services | SOS Children's Village Ennerdale</title>
+    <meta name="description" content="Enquire about SOS Children's Village Ennerdale's services including Family Strengthening, Alternative Care, Youth Development, Volunteering, and Sponsorship.">
+    <meta name="keywords" content="SOS Children's Village enquiry, volunteer, sponsor, family strengthening enquiry, Ennerdale NGO">
+    <meta name="author" content="SOS Children's Village Ennerdale">
+    <meta charset="UTF-8">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="main.css">
+  </head>
+  
+  <body data-page="enquiry">
+    <header>
+      <img src="1.jpg" alt="SOS Children's Village Ennerdale logo" style="width:85px; height:80px;">
+      <nav align="right">
+        <a href="Home.html">Home|</a>
+        <a href="About Us.html">About Us|</a>
+        <a href="Gallery.html">Gallery|</a>
+        <a href="Products & Services.html">Products & Services|</a>
+        <a href="Contact.html">Contact|</a>
+        <a href="Enquiry.html">Enquiry|</a>
+      </nav>
+      <hr>
+    </header>
+
+    <main>
+      <h1>Service Enquiry</h1>
+      <p>Fill in the form below to enquire about any of our services. We will provide you with relevant cost and availability information immediately, and follow up with you directly.</p>
+
+      
+      <form id="enquiry-form">
+
+        <label for="enq-name">Full Name:</label>
+        <input type="text" id="enq-name" name="enq-name" placeholder="e.g. Jane Dlamini" required minlength="2">
+
+        <label for="enq-email">Email Address:</label>
+        <input type="email" id="enq-email" name="enq-email" placeholder="e.g. jane@email.com" required>
+
+        <label for="enq-phone">Phone Number (optional):</label>
+        <input type="tel" id="enq-phone" name="enq-phone" placeholder="e.g. 082 555 1234">
+
+        <label for="enq-service">Service you are enquiring about:</label>
+        <select id="enq-service" name="enq-service" required>
+          <option value="">-- Select a service --</option>
+          <option value="Family Strengthening">Family Strengthening</option>
+          <option value="Alternative Care">Alternative Care</option>
+          <option value="Youth Development">Youth Development</option>
+          <option value="Volunteer">Volunteer</option>
+          <option value="Sponsorship">Sponsorship</option>
+        </select>
+
+        <label for="enq-message">Additional details (optional):</label>
+        <textarea id="enq-message" name="enq-message" rows="4" placeholder="Tell us more about your situation or what you need..."></textarea>
+
+        <input type="submit" value="Get Information">
+        <input type="reset" value="Clear">
+      </form>
+
+      
+      <div id="enquiry-response" style="display:none; background:#fff; border-radius:10px; padding:1.5rem 2rem; margin:2rem auto; max-width:600px; box-shadow:0 4px 20px rgba(26,78,143,0.10); border-top:4px solid #2e8b57;"></div>
+
+    </main>
+
+    <footer>
+      &copy;ST10511779
+    </footer>
+    
+    <script src="main.js" defer></script>
+  </body>
+</html>

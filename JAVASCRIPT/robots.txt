@@ -1,0 +1,20 @@
+# robots.txt — SOS Children's Village Ennerdale Website
+# Instructs search engine crawlers on which pages to index
+
+User-agent: *
+Allow: /
+
+# Allow all main pages
+Allow: /Home.html
+Allow: /About Us.html
+Allow: /Gallery.html
+Allow: /Products & Services.html
+Allow: /Contact.html
+Allow: /Enquiry.html
+
+# Block any admin or private folders if they exist
+Disallow: /admin/
+Disallow: /private/
+
+# Point crawlers to the sitemap
+Sitemap: sitemap.xml

@@ -1,0 +1,275 @@
+/* ============================================================
+   main.css — Additional styles for JavaScript features
+   Works alongside style.css — does not override it
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   SCROLL REVEAL ANIMATIONS
+   ------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* ------------------------------------------------------------
+   LIGHTBOX OVERLAY
+   ------------------------------------------------------------ */
+#lightbox-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+}
+
+#lightbox-overlay.active {
+  display: flex;
+}
+
+#lightbox-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+#lightbox-img {
+  max-width: 85vw;
+  max-height: 75vh;
+  border-radius: 10px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  object-fit: contain;
+}
+
+#lightbox-caption {
+  color: #fff;
+  margin-top: 0.8rem;
+  font-size: 0.97rem;
+  text-align: center;
+  opacity: 0.85;
+}
+
+#lightbox-close {
+  position: absolute;
+  top: -2.5rem;
+  right: 0;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.2rem 0.5rem;
+  transition: color 0.2s;
+}
+
+#lightbox-close:hover { color: #e8630a; }
+
+#lightbox-prev,
+#lightbox-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.12);
+  border: none;
+  color: #fff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+#lightbox-prev { left: -3.5rem; }
+#lightbox-next { right: -3.5rem; }
+
+#lightbox-prev:hover,
+#lightbox-next:hover { background: rgba(232, 99, 10, 0.7); }
+
+@media (max-width: 600px) {
+  #lightbox-prev { left: -2rem; }
+  #lightbox-next { right: -2rem; }
+}
+
+
+/* ------------------------------------------------------------
+   FORM VALIDATION STYLES
+   ------------------------------------------------------------ */
+.input-error {
+  border-color: #e63946 !important;
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.18) !important;
+}
+
+.error-msg {
+  display: block;
+  color: #e63946;
+  font-size: 0.85rem;
+  margin-top: -0.8rem;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.form-status {
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.form-status.success {
+  background: #d4edda;
+  color: #1a5c2e;
+  border: 1px solid #a3d9b1;
+}
+
+.form-status.info {
+  background: #ddeeff;
+  color: #1a4e8f;
+  border: 1px solid #9dc4f0;
+}
+
+.form-status.error {
+  background: #fde8ea;
+  color: #922b35;
+  border: 1px solid #f5a0a7;
+}
+
+
+/* ------------------------------------------------------------
+   ACCORDION
+   ------------------------------------------------------------ */
+.accordion-item {
+  border: 1px solid #d0dce8;
+  border-radius: 8px;
+  margin-bottom: 0.7rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.accordion-header {
+  width: 100%;
+  background: #1a4e8f;
+  color: #fff;
+  border: none;
+  padding: 1rem 1.2rem;
+  text-align: left;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.25s ease;
+}
+
+.accordion-header::after {
+  content: '+';
+  font-size: 1.4rem;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.accordion-item.open .accordion-header {
+  background: #e8630a;
+}
+
+.accordion-item.open .accordion-header::after {
+  transform: rotate(45deg);
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.25s ease;
+  padding: 0 1.2rem;
+}
+
+.accordion-item.open .accordion-body {
+  max-height: 300px;
+  padding: 1rem 1.2rem;
+}
+
+.accordion-body p {
+  margin: 0;
+  color: #1e2535;
+  font-size: 0.97rem;
+  line-height: 1.7;
+}
+
+
+/* ------------------------------------------------------------
+   PAGE SPEED OPTIMISATIONS
+   ------------------------------------------------------------ */
+
+/* Lazy load images below the fold */
+img {
+  loading: lazy;
+  content-visibility: auto;
+}
+
+/* GPU-accelerate animated elements to reduce paint costs */
+.reveal,
+.accordion-body,
+#lightbox-overlay,
+#lightbox-img {
+  will-change: transform, opacity;
+}
+
+/* Prevent layout shift from images before they load */
+img[width][height] {
+  aspect-ratio: attr(width) / attr(height);
+}
+
+/* Minimise repaints on hover by promoting to own layer */
+nav a,
+.cta-btn,
+.accordion-header {
+  will-change: background-color;
+}
+
+#enquiry-response h3 {
+  color: #2e8b57;
+  margin-bottom: 0.5rem;
+}
+
+#enquiry-response table {
+  width: 100%;
+  margin: 1rem 0;
+}
+
+#enquiry-response th {
+  width: 130px;
+  background: #1a4e8f;
+  color: #fff;
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+#enquiry-response td {
+  padding: 0.6rem 0.9rem;
+  background: #f5f8fc;
+  font-size: 0.95rem;
+}
